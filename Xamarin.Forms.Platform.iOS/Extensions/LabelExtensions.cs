@@ -110,6 +110,10 @@ namespace Xamarin.Forms.Platform.MacOS
 
 		static CGRect GetCharacterBounds(NSRange characterRange, NSLayoutManager layoutManager, NSTextContainer textContainer)
 		{
+#if NET
+			var glyphRange = layoutManager.GetCharacterRange(characterRange);
+			return layoutManager.GetBoundingRect(glyphRange, textContainer);
+#else
 			var glyphRange = new NSRange();
 
 #if __MOBILE__
@@ -122,6 +126,7 @@ namespace Xamarin.Forms.Platform.MacOS
 #pragma warning restore CS0618 // Type or member is obsolete
 #endif
 			return layoutManager.BoundingRectForGlyphRange(glyphRange, textContainer);
+#endif
 		}
 
 		static double FindDefaultLineHeight(this NativeLabel control, int start, int length)
